@@ -1,0 +1,10 @@
+CREATE INDEX idx_warehouses_active ON warehouses(active);
+CREATE INDEX idx_warehouse_stocks_product ON warehouse_stocks(product_id);
+CREATE INDEX idx_warehouse_stocks_low ON warehouse_stocks(warehouse_id, product_id) WHERE quantity <= min_stock;
+CREATE INDEX idx_transfers_source_date ON stock_transfers(source_warehouse_id, created_at DESC);
+CREATE INDEX idx_transfers_destination_date ON stock_transfers(destination_warehouse_id, created_at DESC);
+CREATE INDEX idx_transfers_status_date ON stock_transfers(status, created_at DESC);
+CREATE INDEX idx_transfers_created_by ON stock_transfers(created_by);
+CREATE INDEX idx_transfer_items_product ON stock_transfer_items(product_id);
+CREATE INDEX idx_movements_warehouse_date ON stock_movements(warehouse_id, created_at DESC);
+CREATE INDEX idx_movements_transfer ON stock_movements(transfer_id);

@@ -1,0 +1,22 @@
+.admin-v4 { min-width: 0; }
+.admin-v4 .v4-hero { background: linear-gradient(120deg, #172554, #4338ca 65%, #7c3aed); }
+.admin-v4 button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.v4-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
+.v4-controls small { flex-basis: 100%; }
+.v4-auto { display: flex; align-items: center; min-height: 42px; }
+.v4-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.v4-metric { border-top: 4px solid; min-width: 0; margin: 0; }
+.v4-metric span { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; }
+.v4-metric p { margin: 12px 0 5px; }
+.v4-metric strong { font-size: clamp(19px, 2.4vw, 30px); overflow-wrap: anywhere; }
+.v4-note { margin: 20px 0; font-size: 13px; }
+.v4-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.v4-chart { min-width: 0; margin: 0; }
+.v4-chart h2 { font-size: 18px; margin: 0; }
+.v4-chart p { font-size: 13px; margin: 6px 0 18px; }
+.v4-empty { min-height: 260px; display: grid; place-items: center; color: var(--muted); }
+.admin-v4 .recharts-legend-item-text { color: var(--ink) !important; }
+.admin-v4 .recharts-cartesian-axis-tick-value { fill: var(--muted); }
+@media (max-width: 1100px) { .v4-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .v4-charts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .v4-metrics { grid-template-columns: minmax(0, 1fr); } .v4-controls { align-items: stretch; flex-direction: column; } }

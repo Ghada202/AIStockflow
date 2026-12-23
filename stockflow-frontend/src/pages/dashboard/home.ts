@@ -1,0 +1,2 @@
+import type {Role} from '../../types';
+export const dashboardHome=(role?:Role)=>role==='ROLE_ADMIN'?'/admin/dashboard':role==='ROLE_MANAGER'?'/manager/dashboard':role==='ROLE_EMPLOYEE'?'/employee/dashboard':'/login';

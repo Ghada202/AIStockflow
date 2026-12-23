@@ -1,0 +1,63 @@
+.warehouse-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    max-width: 300px;
+    min-width: 0;
+    padding: 6px 12px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 10px;
+    background: rgba(148, 163, 184, 0.06);
+    color: inherit;
+    font-size: 13px;
+}
+
+.warehouse-selector-icon {
+    flex-shrink: 0;
+    color: #3b82f6;
+}
+
+.warehouse-selector select {
+    width: 100%;
+    min-width: 0;
+    padding: 5px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-overflow: ellipsis;
+}
+
+.warehouse-selector:focus-within {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+.warehouse-selector select option {
+    color: #0f172a;
+    background: #ffffff;
+}
+
+.warehouse-selector-error {
+    color: #ef4444;
+}
+
+.warehouse-selector-error button {
+    padding: 4px;
+}
+
+@media (max-width: 768px) {
+    .warehouse-selector {
+        max-width: 180px;
+        padding: 5px 8px;
+        gap: 6px;
+    }
+
+    .warehouse-selector select {
+        font-size: 12px;
+    }
+}

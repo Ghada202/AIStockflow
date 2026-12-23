@@ -1,0 +1,19 @@
+name: stockflow-ai-dev
+services:
+  ai:
+    build: .
+    environment:
+      STOCKFLOW_AI_TOKEN: ${STOCKFLOW_AI_TOKEN:?Configure a random token in .env}
+    # Loopback only, for independent V7.1 development. Remove this published
+    # port when attaching to the existing StockFlow Compose private network.
+    ports:
+      - "127.0.0.1:8090:8000"
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=5).close()"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 15s

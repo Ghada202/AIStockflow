@@ -1,0 +1,137 @@
+# StockFlow V7 — root .gitignore
+# Keep source code, lockfiles, Maven wrappers, Flyway migrations,
+# Dockerfiles, Compose definitions, documentation and sanitized screenshots tracked.
+
+# Secrets and machine-specific environment configuration
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!.env.sample
+!*.env.example
+!*.env.sample
+secrets/
+secrets.next-*/
+secrets.previous-*/
+qa-accounts.local.json
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+**/application-secrets.properties
+**/application-secrets.yml
+**/application-secrets.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+
+# Java / Spring Boot / Maven
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+*.jar.original
+*.war
+*.ear
+*.exec
+*.dumpstream
+dependency-reduced-pom.xml
+hs_err_pid*
+replay_pid*
+
+# React / TypeScript / Vite / Node.js
+node_modules/
+node_modules_old_*/
+node_modules.old*/
+dist/
+dist-ssr/
+build/
+.vite/
+.turbo/
+.npm/
+.eslintcache
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python / FastAPI / machine learning
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.eggs/
+.ipynb_checkpoints/
+*.joblib
+*.pkl
+*.pickle
+
+# QA and generated reports
+coverage/
+qa-results/
+test-results/
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+blob-report/
+allure-results/
+allure-report/
+
+# Docker staging and local data
+artifacts/
+artifacts.next-*/
+artifacts.previous-*/
+backups/
+backup/
+postgres_data/
+pgdata/
+*.dump
+*.backup
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+*backup*.sql
+*dump*.sql
+
+# Temporary archives and logs: review any exception before committing
+*.zip
+*.tar
+*.tar.gz
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IMPORTANT:
+# A .gitignore does not protect files already tracked by Git.
+# Review application.properties, application-test.properties, Maven settings,
+# .npmrc, QA fixtures, Compose files and screenshots for real credentials or
+# personal data. Keep sanitized configuration and development-only examples.

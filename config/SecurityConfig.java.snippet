@@ -1,0 +1,4 @@
+// Add inside authorizeHttpRequests, immediately BEFORE .anyRequest().denyAll().
+// Import org.springframework.http.HttpMethod if not already imported.
+.requestMatchers(HttpMethod.GET, "/api/ai/stock-forecast")
+.hasAnyRole("ADMIN", "MANAGER", "EMPLOYEE")

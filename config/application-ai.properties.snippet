@@ -1,0 +1,5 @@
+# Append these 3 lines to the existing src/main/resources/application.properties.
+# Never put the real shared token in source code; set STOCKFLOW_AI_TOKEN in the process environment.
+stockflow.ai.enabled=${STOCKFLOW_AI_ENABLED:false}
+stockflow.ai.base-url=${STOCKFLOW_AI_BASE_URL:http://127.0.0.1:8090}
+stockflow.ai.token=${STOCKFLOW_AI_TOKEN:}

@@ -1,0 +1,376 @@
+.nt-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+    color: var(--sf-text);
+}
+
+.nt-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 22px;
+    background: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+}
+
+.nt-panel-header,
+.nt-card-heading,
+.nt-card-footer,
+.nt-card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nt-panel-header,
+.nt-card-heading {
+    justify-content: space-between;
+}
+
+.nt-panel-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.nt-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--sf-muted);
+}
+
+.nt-live > span {
+    width: 8px;
+    height: 8px;
+    background: #16a34a;
+    border-radius: 50%;
+}
+
+.nt-stats-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.nt-stats-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 9px;
+    background: var(--sf-secondary);
+}
+
+.nt-stats-grid span {
+    color: var(--sf-muted);
+    font-size: 12px;
+}
+
+.nt-stats-grid strong {
+    font-size: 24px;
+    font-weight: 750;
+}
+
+.nt-filters {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.nt-result-count {
+    font-size: 13px;
+    color: var(--sf-muted);
+    margin: 0;
+}
+
+.nt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nt-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--sf-border);
+    border-left: 3px solid var(--sf-primary);
+    border-radius: 10px;
+    background: var(--sf-surface);
+}
+
+.nt-card--resolved {
+    border-left-color: var(--sf-border);
+}
+
+.nt-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 10px;
+}
+
+.nt-icon--warning {
+    background: rgba(217, 119, 6, 0.12);
+    color: #d97706;
+}
+
+.nt-icon--danger {
+    background: rgba(220, 38, 38, 0.12);
+    color: #dc2626;
+}
+
+.nt-icon--info {
+    background: rgba(37, 99, 235, 0.12);
+    color: #2563eb;
+}
+
+.nt-icon--success {
+    background: rgba(22, 163, 74, 0.12);
+    color: #16a34a;
+}
+
+.nt-icon--neutral {
+    background: var(--sf-secondary);
+    color: var(--sf-muted);
+}
+
+.nt-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.nt-card-heading h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.nt-message {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.nt-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nt-metadata span {
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: var(--sf-secondary);
+    font-size: 11px;
+    color: var(--sf-muted);
+}
+
+.nt-card-footer {
+    margin-top: 15px;
+    font-size: 12px;
+    color: var(--sf-muted);
+}
+
+.nt-card-actions {
+    margin-left: auto;
+}
+
+.nt-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--sf-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nt-link:hover {
+    text-decoration: underline;
+}
+
+/* Header notification bell */
+
+.nt-bell-container {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.nt-bell-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--sf-border);
+    border-radius: 10px;
+    background: var(--sf-surface);
+    color: var(--sf-text);
+    cursor: pointer;
+}
+
+.nt-bell-button:hover {
+    background: var(--sf-secondary);
+}
+
+.nt-bell-button:focus-visible {
+    outline: 2px solid var(--sf-primary);
+    outline-offset: 3px;
+}
+
+.nt-bell-count {
+    position: absolute;
+    top: -5px;
+    right: -6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border: 2px solid var(--sf-surface);
+    border-radius: 999px;
+    background: #dc2626;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.nt-dropdown {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    z-index: 1000;
+    width: 380px;
+    max-width: calc(100vw - 24px);
+    border: 1px solid var(--sf-border);
+    border-radius: 14px;
+    background: var(--sf-surface);
+    color: var(--sf-text);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.nt-dropdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.nt-dropdown-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.nt-dropdown-header p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--sf-muted);
+}
+
+.nt-dropdown-body {
+    max-height: 420px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.nt-dropdown-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border-bottom: 1px solid var(--sf-border);
+    color: var(--sf-text);
+    text-decoration: none;
+}
+
+.nt-dropdown-item:hover {
+    background: var(--sf-secondary);
+}
+
+.nt-dropdown-item > div:last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.nt-dropdown-item strong {
+    font-size: 13px;
+}
+
+.nt-dropdown-item p {
+    margin: 6px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.nt-dropdown-item small {
+    font-size: 11px;
+    color: var(--sf-muted);
+}
+
+.nt-dropdown-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    color: var(--sf-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nt-dropdown-footer:hover {
+    background: var(--sf-secondary);
+}
+
+@media (max-width: 700px) {
+    .nt-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nt-panel {
+        padding: 16px;
+    }
+
+    .nt-card {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .nt-card-actions {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .nt-dropdown {
+        position: fixed;
+        top: 70px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+    }
+
+    .nt-dropdown-body {
+        max-height: min(420px, 60vh);
+    }
+}

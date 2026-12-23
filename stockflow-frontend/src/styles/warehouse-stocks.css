@@ -1,0 +1,164 @@
+.ws-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+    color: var(--sf-text);
+}
+
+.ws-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.ws-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 750;
+}
+
+.ws-header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--sf-muted);
+}
+
+.ws-actions,
+.ws-row-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ws-kpi-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+}
+
+.ws-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+    background: var(--sf-surface);
+    min-width: 0;
+}
+
+.ws-kpi svg {
+    color: #2563eb;
+}
+
+.ws-kpi span {
+    font-size: 13px;
+    color: var(--sf-muted);
+}
+
+.ws-kpi strong {
+    font-size: 24px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.ws-kpi.warning svg,
+.ws-kpi.warning strong {
+    color: #d97706;
+}
+
+.ws-kpi.danger svg,
+.ws-kpi.danger strong {
+    color: #dc2626;
+}
+
+.ws-kpi.success svg,
+.ws-kpi.success strong {
+    color: #16a34a;
+}
+
+.ws-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 14px;
+}
+
+.ws-product {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ws-product strong {
+    font-size: 13px;
+}
+
+.ws-product small,
+.ws-count {
+    color: var(--sf-muted);
+    font-size: 12px;
+}
+
+.ws-count {
+    margin: 0;
+}
+
+.ws-operation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ws-operation-form .ws-actions {
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.ws-current-stock {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 9px;
+    background: var(--sf-secondary);
+}
+
+.ws-current-stock span {
+    color: var(--sf-muted);
+    font-size: 13px;
+}
+
+.ws-current-stock strong {
+    color: var(--sf-text);
+    font-size: 16px;
+}
+
+@media (max-width: 650px) {
+    .ws-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ws-kpi-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .ws-kpi {
+        padding: 15px;
+    }
+
+    .ws-kpi strong {
+        font-size: 20px;
+    }
+
+    .ws-header h1 {
+        font-size: 23px;
+    }
+}

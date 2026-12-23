@@ -1,0 +1,5 @@
+{
+  "ADMIN": { "email": "admin@stockflow.local", "password": "" },
+  "MANAGER": { "email": "", "password": "" },
+  "EMPLOYEE": { "email": "", "password": "" }
+}

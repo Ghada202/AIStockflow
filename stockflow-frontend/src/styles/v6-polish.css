@@ -1,0 +1,169 @@
+/* StockFlow V6.15: scoped additions; preserve V5/V6 feature styles. */
+.sf15-loading,
+.sf15-error,
+.sf15-offline,
+.sf15-nav-search {
+    box-sizing: border-box;
+}
+
+.sf15-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    min-height: 10rem;
+    padding: 1.25rem;
+    font-size: .9rem;
+    color: inherit;
+}
+
+.sf15-spinner {
+    display: inline-block;
+    width: 1.35rem;
+    height: 1.35rem;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: sf15-spin .8s linear infinite;
+}
+@keyframes sf15-spin {
+    to { transform: rotate(360deg); }
+}
+
+.sf15-error {
+    margin: 1rem auto;
+    max-width: 42rem;
+    padding: 1.5rem;
+    border: 1px solid #d4a4a4;
+    border-radius: .75rem;
+    background: #fff7f7;
+    color: #7f1d1d;
+}
+.sf15-error h2 {
+    margin: 0 0 .65rem;
+    font-size: 1.2rem;
+    font-weight: 650;
+}
+.sf15-error p {
+    margin: 0;
+    line-height: 1.6;
+}
+.sf15-error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+.sf15-error-actions :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: .5rem .85rem;
+    border: 1px solid currentColor;
+    border-radius: .45rem;
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    background: transparent;
+    text-decoration: none;
+    cursor: pointer;
+}
+.sf15-error-actions :is(button, a):hover { text-decoration: underline; }
+
+.sf15-offline {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    padding: .75rem 1rem;
+    background: #fffbeb;
+    color: #78350f;
+    border: 1px solid #d9ad56;
+    border-radius: .6rem;
+    font-size: .9rem;
+}
+
+.sf15-nav-search {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: .5rem;
+    min-height: 2.75rem;
+    margin: .5rem .75rem .75rem;
+    padding: .25rem .65rem;
+    border-radius: .55rem;
+    color: inherit;
+    border: 1px solid currentColor;
+}
+.sf15-nav-search > svg { flex-shrink: 0; }
+.sf15-nav-search input {
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: .875rem;
+    color: inherit;
+}
+.sf15-nav-search input::placeholder { color: inherit; opacity: .75; }
+.sf15-nav-search input::-webkit-search-cancel-button { display: none; }
+.sf15-nav-search button {
+    display: grid;
+    place-items: center;
+    padding: .15rem;
+    border: 0;
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+.sf15-nav-empty {
+    padding: .75rem 1rem;
+    color: inherit;
+    font-size: .875rem;
+}
+.sf15-nav-search:focus-within {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+.sf15-error-actions :focus-visible,
+.sf15-nav-search button:focus-visible,
+.sf-sidebar :is(a, button):focus-visible,
+.sf-header button:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+.sf-skip-link:focus-visible {
+    position: fixed;
+    top: .5rem;
+    left: .5rem;
+    z-index: 1000;
+    padding: .75rem 1rem;
+    background: #fff;
+    color: #111827;
+    outline: 3px solid #2563eb;
+    border-radius: .4rem;
+    transform: none;
+}
+:is(.dark, [data-theme="dark"]) .sf15-error {
+    background: #30191c;
+    color: #fecaca;
+    border-color: #9f4747;
+}
+:is(.dark, [data-theme="dark"]) .sf15-offline {
+    background: #342714;
+    color: #fde68a;
+    border-color: #967035;
+}
+@media (max-width: 600px) {
+    .sf15-error { padding: 1rem; margin: .75rem 0; }
+    .sf15-offline { gap: .25rem; }
+    .sf15-error-actions { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sf15-spinner { animation: none; }
+}

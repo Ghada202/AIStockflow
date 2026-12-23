@@ -1,0 +1,567 @@
+/* STOCKFLOW V5 DASHBOARD */
+
+.dv5-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.dv5-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.dv5-header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    color: var(--sf-text, #0f172a);
+}
+
+.dv5-header p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--sf-muted, #64748b);
+}
+
+.dv5-header small {
+    font-size: 11px;
+    color: var(--sf-muted, #64748b);
+}
+
+.dv5-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dv5-scope,
+.dv5-refresh {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 13px;
+    border: 1px solid var(--sf-border, #e2e8f0);
+    border-radius: 9px;
+    background: var(--sf-surface, #ffffff);
+    color: var(--sf-text, #0f172a);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dv5-refresh {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.dv5-refresh:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+.dv5-refresh:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+.dv5-kpi-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 16px;
+}
+
+.dv5-kpi,
+.dv5-panel,
+.dv5-state {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--sf-border, #e2e8f0);
+    border-radius: 13px;
+    background: var(--sf-surface, #ffffff);
+    box-shadow: 0 2px 8px #0f172a05;
+}
+
+.dv5-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dv5-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.dv5-kpi-top > span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sf-muted, #64748b);
+}
+
+.dv5-kpi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 11px;
+}
+
+.dv5-blue {
+    background: #2563eb18;
+    color: #2563eb;
+}
+
+.dv5-green {
+    background: #16a34a18;
+    color: #16a34a;
+}
+
+.dv5-purple {
+    background: #7c3aed18;
+    color: #7c3aed;
+}
+
+.dv5-orange {
+    background: #f59e0b18;
+    color: #d97706;
+}
+
+.dv5-red {
+    background: #dc262618;
+    color: #dc2626;
+}
+
+.dv5-cyan {
+    background: #0891b218;
+    color: #0891b2;
+}
+
+.dv5-kpi-value {
+    font-size: clamp(23px, 2.4vw, 30px);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.7px;
+    color: var(--sf-text, #0f172a);
+    overflow-wrap: anywhere;
+}
+
+.dv5-kpi small {
+    color: var(--sf-muted, #64748b);
+    font-size: 11px;
+}
+
+.dv5-chart-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 18px;
+}
+
+.dv5-panel-heading {
+    margin-bottom: 20px;
+}
+
+.dv5-panel-heading h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 650;
+    color: var(--sf-text, #0f172a);
+}
+
+.dv5-panel-heading p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--sf-muted, #64748b);
+}
+
+.dv5-chart {
+    width: 100%;
+    height: 300px;
+    min-width: 0;
+}
+
+.dv5-chart-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    color: var(--sf-muted, #64748b);
+    font-size: 13px;
+}
+
+.dv5-table-wrapper {
+    overflow-x: auto;
+}
+
+.dv5-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.dv5-table th,
+.dv5-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--sf-border, #e2e8f0);
+    text-align: left;
+}
+
+.dv5-table th {
+    color: var(--sf-muted, #64748b);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.dv5-table td {
+    color: var(--sf-text, #0f172a);
+}
+
+.dv5-table td small {
+    display: block;
+    margin-top: 5px;
+    color: var(--sf-muted, #64748b);
+    font-size: 11px;
+}
+
+.dv5-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dv5-table .dv5-warning-text {
+    color: #d97706;
+    font-weight: 650;
+}
+
+.dv5-table .dv5-danger-text {
+    color: #dc2626;
+    font-weight: 650;
+}
+
+.dv5-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 280px;
+    text-align: center;
+    color: var(--sf-muted, #64748b);
+}
+
+.dv5-state h3 {
+    margin: 0;
+    color: var(--sf-text, #0f172a);
+    font-size: 18px;
+}
+
+.dv5-state p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.dv5-spin {
+    animation: dv5-rotate 1s linear infinite;
+}
+
+@keyframes dv5-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.dark .dv5-dashboard,
+[data-theme="dark"] .dv5-dashboard {
+    --sf-surface: #111827;
+    --sf-text: #e2e8f0;
+    --sf-muted: #94a3b8;
+    --sf-border: #334155;
+}
+
+.dv5-dashboard .recharts-default-tooltip {
+    background: var(--sf-surface, #ffffff) !important;
+    border-color: var(--sf-border, #e2e8f0) !important;
+    color: var(--sf-text, #0f172a);
+    border-radius: 8px;
+}
+
+@media (max-width: 1100px) {
+    .dv5-chart-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dv5-dashboard {
+        gap: 16px;
+    }
+
+    .dv5-kpi-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .dv5-kpi,
+    .dv5-panel {
+        padding: 14px;
+    }
+
+    .dv5-kpi-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .dv5-kpi-value {
+        font-size: 21px;
+    }
+
+    .dv5-chart {
+        height: 250px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dv5-spin {
+        animation: none;
+    }
+}
+.dv5-upgrade-panel {
+    padding: 22px;
+    background: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 14px;
+    color: var(--sf-text);
+    min-width: 0;
+}
+
+.dv5-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.dv5-section-heading h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.dv5-section-heading p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--sf-muted);
+}
+
+.dv5-action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sf-primary);
+    text-decoration: none;
+}
+
+.dv5-quick-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.dv5-quick-action {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--sf-text);
+    transition:
+            transform 0.2s ease,
+            border-color 0.2s ease,
+            background 0.2s ease;
+}
+
+.dv5-quick-action:hover {
+    transform: translateY(-2px);
+    border-color: var(--sf-primary);
+    background: var(--sf-secondary);
+}
+
+.dv5-quick-action strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dv5-quick-action p {
+    font-size: 12px;
+    color: var(--sf-muted);
+    margin: 5px 0 0;
+}
+
+.dv5-quick-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.dv5-tone-blue {
+    background: rgba(37, 99, 235, 0.12);
+    color: #2563eb;
+}
+
+.dv5-tone-green {
+    background: rgba(22, 163, 74, 0.12);
+    color: #16a34a;
+}
+
+.dv5-tone-purple {
+    background: rgba(147, 51, 234, 0.12);
+    color: #9333ea;
+}
+
+.dv5-tone-orange {
+    background: rgba(217, 119, 6, 0.12);
+    color: #d97706;
+}
+
+.dv5-tone-cyan {
+    background: rgba(8, 145, 178, 0.12);
+    color: #0891b2;
+}
+
+.dv5-notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dv5-notification-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border: 1px solid var(--sf-border);
+    border-radius: 10px;
+    color: var(--sf-text);
+    text-decoration: none;
+}
+
+.dv5-notification-row:hover {
+    background: var(--sf-secondary);
+}
+
+.dv5-notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.dv5-notification-content strong {
+    font-size: 14px;
+}
+
+.dv5-notification-content p {
+    font-size: 13px;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+.dv5-notification-content small {
+    font-size: 11px;
+    color: var(--sf-muted);
+}
+
+.dv5-quick-action:focus-visible,
+.dv5-notification-row:focus-visible,
+.dv5-action-link:focus-visible {
+    outline: 2px solid var(--sf-primary);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .dv5-upgrade-panel {
+        padding: 15px;
+    }
+
+    .dv5-quick-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dv5-quick-action {
+        transition: none;
+    }
+
+    .dv5-quick-action:hover {
+        transform: none;
+    }
+}
+/* =========================================
+   WAREHOUSE DISTRIBUTION CHART
+========================================= */
+
+.dv5-distribution-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: var(--sf-text);
+}
+
+.dv5-distribution-header > svg {
+    color: #6366f1;
+    flex-shrink: 0;
+}
+
+.dv5-distribution-header h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.dv5-distribution-header p {
+    margin: 5px 0 0;
+    color: var(--sf-muted);
+    font-size: 13px;
+}
+
+.dv5-distribution-chart {
+    width: 100%;
+    height: 340px;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .dv5-distribution-chart {
+        height: 280px;
+    }
+
+    .dv5-distribution-header h3 {
+        font-size: 15px;
+    }
+}

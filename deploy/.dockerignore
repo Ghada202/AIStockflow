@@ -1,0 +1,8 @@
+**
+!Dockerfile.backend
+!Dockerfile.frontend
+!nginx.conf
+!artifacts/
+!artifacts/app.jar
+!artifacts/dist/
+!artifacts/dist/**

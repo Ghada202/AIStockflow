@@ -1,0 +1,8 @@
+.env
+secrets/
+secrets.next-*/
+qa-accounts.local.json
+artifacts/
+artifacts.next-*/
+artifacts.previous-*/
+backups/

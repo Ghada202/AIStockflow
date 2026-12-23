@@ -1,0 +1,354 @@
+.cs-page {
+    --cs-primary: #2563eb;
+    --cs-text: #0f172a;
+    --cs-muted: #64748b;
+    --cs-border: #e2e8f0;
+    --cs-surface: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+    color: var(--cs-text);
+}
+
+/* PAGE HEADER */
+
+.cs-page-header,
+.cs-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.cs-page-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.cs-page-header p,
+.cs-section-header p {
+    margin: 6px 0;
+    color: var(--cs-muted);
+    font-size: 14px;
+}
+
+.cs-section-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+/* LAYOUT */
+
+.cs-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(280px, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.cs-panel {
+    min-width: 0;
+    padding: 24px;
+    background: var(--cs-surface);
+    border: 1px solid var(--cs-border);
+    border-radius: 12px;
+}
+
+/* FORM */
+
+.cs-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cs-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cs-border);
+}
+
+.cs-section h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.cs-form-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.cs-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.cs-field > span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cs-page input,
+.cs-page textarea,
+.cs-page button {
+    box-sizing: border-box;
+    padding: 11px 14px;
+    border: 1px solid var(--cs-border);
+    border-radius: 8px;
+    background: var(--cs-surface);
+    color: var(--cs-text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.cs-page input,
+.cs-page textarea {
+    width: 100%;
+}
+
+.cs-page textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.cs-page input:focus,
+.cs-page textarea:focus {
+    outline: 2px solid #93c5fd;
+    outline-offset: 1px;
+}
+
+.cs-page input[aria-invalid="true"],
+.cs-page textarea[aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.cs-page input:disabled,
+.cs-page textarea:disabled,
+.cs-page .cs-locked-input {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.cs-readonly {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* BUTTONS */
+
+.cs-page button {
+    min-height: 42px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.cs-page button:hover:not(:disabled) {
+    filter: brightness(0.96);
+}
+
+.cs-page button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.cs-page button.cs-primary {
+    background: var(--cs-primary);
+    border-color: var(--cs-primary);
+    color: #ffffff;
+}
+
+.cs-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--cs-border);
+}
+
+.cs-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* COMPANY PREVIEW */
+
+.cs-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cs-invoice-preview {
+    padding: 24px;
+    border: 1px solid var(--cs-border);
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.cs-company-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: var(--cs-primary);
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.cs-invoice-preview h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.cs-preview-address {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--cs-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.cs-preview-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: var(--cs-border);
+}
+
+.cs-preview-details {
+    display: grid;
+    grid-template-columns:
+        minmax(80px, 1fr)
+        minmax(0, 1.5fr);
+    gap: 14px;
+    font-size: 13px;
+}
+
+.cs-preview-details dt {
+    color: var(--cs-muted);
+}
+
+.cs-preview-details dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.cs-invoice-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cs-invoice-heading strong {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.cs-invoice-heading span {
+    color: var(--cs-muted);
+    font-size: 12px;
+}
+
+/* ALERTS */
+
+.cs-alert {
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.cs-alert p {
+    margin: 8px 0 0;
+}
+
+.cs-alert-info {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.cs-alert-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.cs-alert-error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.cs-error {
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.cs-muted {
+    color: var(--cs-muted);
+    font-size: 13px;
+}
+
+.cs-empty {
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--cs-muted);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .cs-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .cs-page {
+        padding: 16px;
+    }
+
+    .cs-panel {
+        padding: 16px;
+    }
+
+    .cs-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cs-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cs-actions {
+        width: 100%;
+    }
+
+    .cs-actions button {
+        flex: 1;
+    }
+}
